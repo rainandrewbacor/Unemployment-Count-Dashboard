@@ -3,13 +3,14 @@ pipeline.py
 - This file will serve as the handler of the main processes involving cleaning, reshaping and exporting the data to CSV.
 - Before exporting, this file will verify all data so that it can be used in analytics.py.
 """
-# Importing necessary files and packages.
+# ----------------------------------------------------------------------------------------------- IMPORTING
 import numpy as np
 import pandas as pd
 from pathlib import Path
 import logging 
 from datetime import datetime
 
+# ---------------------------------------------------------------------------------------------- INITIALIZATION
 WORK_DIR = Path.cwd().parent
 DATA_DIR = WORK_DIR / "data" / "raw" 
 OUTPUT_DIR = WORK_DIR / "data" / "processed"
@@ -55,7 +56,7 @@ def write_report(message: list[str]):
     
 
 
-# DATA PROCESSING STARTS HERE.
+# ---------------------------------------------------------------------------------------------- PROCESSING
 # NOTE: Add comments about every function regarding their use case.
 # Data Ingestion/Loading
 try:
@@ -132,7 +133,7 @@ def reshape(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     logging.info("Reshaping Finished.")
     return monthly, annual
 
-# VALIDATION
+# ---------------------------------------------------------------------------------------------- VALIDATION
 def _close(a, b):
     return np.isclose(a, b, rtol=TOLERANCE)
 
@@ -210,7 +211,7 @@ def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[st
     return checks_passed, issues
 
 
-# ----------------------------------------------------------------- MAIN
+# ------------------------------------------------------------------------------------- MAIN
 def main():
     logging.info("Pipeline execution started")
     df, stats = clean(raw_source_df)
