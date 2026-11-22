@@ -8,10 +8,11 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 import logging 
+import json
 from datetime import datetime
 
 # ---------------------------------------------------------------------------------------------- INITIALIZATION
-WORK_DIR = Path.cwd().parent
+WORK_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = WORK_DIR / "data" / "raw" 
 OUTPUT_DIR = WORK_DIR / "data" / "processed"
 LOG_DIR = WORK_DIR / "data" / "logging"
@@ -21,8 +22,10 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 LOG_DIR.mkdir(exist_ok=True)
 
 
-source_path = DATA_DIR / "unemployment_level_2022_2026.csv"
-report_path = OUTPUT_DIR / "validation_report.txt" 
+source_path = DATA_DIR / "unemployment_count_2022_2026.csv"
+report_path = OUTPUT_DIR / "validation_report.json" 
+monthly_path = OUTPUT_DIR / "monthly.csv"
+annual_path = OUTPUT_DIR / "annual.csv"
 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 log_path = LOG_DIR / f"logfile-{timestamp}.txt"
 
@@ -47,14 +50,6 @@ logging.basicConfig(
 print("Workspace:", WORK_DIR)
 print("Dataset files are verified and does exist.")
 logging.info("Workspace have been initialized and verified.")
-
-def write_report(message: list[str]):
-    logging.info("Validation checks are ongoing...")
-    print(message)
-    with open(report_path, "a", encoding="utf-8") as file:
-        file.write(f"{message}\n")
-    
-
 
 # ---------------------------------------------------------------------------------------------- PROCESSING
 # NOTE: Add comments about every function regarding their use case.
@@ -137,25 +132,27 @@ def reshape(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def _close(a, b):
     return np.isclose(a, b, rtol=TOLERANCE)
 
-def record(label: str, found: list[str], issues: list[str], details: list[str] | None = None):
+def record(label: str, found: list[str], issues: list[str], results: list[dict], details: list[str] | None = None):
         # Print the result of one flowchart box and keep any issues.
         status = "FAIL" if found else "PASS"
-        write_report(f"[{status}] {label}")
-
+        logging.info("Checking... [%s] %s", status, label)
         for error in found:
-            write_report(f"    ERROR: {error}")
-
-        for d in details or []:
-            write_report(f"       {d}")
-        
+            logging.warning("    %s", error)
+        results.append({
+            "check": label,
+            "status": status,
+            "errors": list(found),
+            "details": list(details or [])
+        })
         issues.extend(found)
        
 
-def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[str]]:
+def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[str], list[dict]]:
     # - validate(). Prints [PASS]/[FAIL] per check. Returns (checks_passed, issues).
     # Check 1: Unknown categories? Negative values?
     issues = []
     found = []
+    results = []
     for name, df in (("monthly", monthly), ("annual", annual)):
         bad_sex = set(df["sex"]) - set(SEXES)
         bad_age = set(df["age_group"]) - set(AGE_GROUPS)
@@ -166,7 +163,7 @@ def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[st
         n_neg = int((df["unemployed"] < 0).sum())
         if n_neg:
             found.append(f"[{name}] has {n_neg} negative values")
-    record("No unknown categories or negative values", found, issues)
+    record("No unknown categories or negative values", found, issues, results)
 
     # Check 2: Age groups sum to Total?
     found, details = [], []
@@ -180,7 +177,7 @@ def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[st
                        f"Total = {both['total'].sum():,.0f}")
         if len(bad):
             found.append(f"age_groups does not equal to Total in {len(bad)} rows {bad.index[0]})")
-    record("age_groups sum up to Total", found, issues, details)
+    record("age_groups sum up to Total", found, issues, results, details)
 
     # Check 3: Male + Female = Both Sexes?
     found = []
@@ -191,7 +188,7 @@ def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[st
         bad = wide[~_close(wide["Male"] + wide["Female"], wide["Both Sexes"])]
         if len(bad):
             found.append(f"Male + Female values are not equal to Both Sexes in {len(bad)} rows {bad.index[0]}")
-    record("Male + Female values are equal to Both Sexes", found, issues)
+    record("Male + Female values are equal to Both Sexes", found, issues, results)
 
     # Box 4: Published annual vs mean of 12 months
     found = []
@@ -205,36 +202,44 @@ def validate(monthly: pd.DataFrame, annual: pd.DataFrame) -> tuple[bool, list[st
         found.append(f"[annual] {len(bad)} rows differ from 12-month mean "
                      f"(first: {r['sex']}, {r['age_group']}, {r['year']}: "
                      f"annual={r['unemployed']}, mean={r['monthly_mean']:.1f})")
-    record("Published annual CSV is equal to the 12-month mean.", found, issues)
+    record("Published annual CSV is equal to the 12-month mean.", found, issues, results)
     # Diamond: All checks within tolerance?
     checks_passed = len(issues) == 0   # yes -> True | no -> False (issues recorded)
-    return checks_passed, issues
+    return checks_passed, issues, results
 
-
+def save_report(checks_passed: bool, results: list[dict]) -> None:
+    report = {
+        "generated": timestamp,
+        "passed": checks_passed,
+        "checks": results
+    }
+    report_path.write_text(json.dumps(report, indent=2), encoding='utf-8')
 # ------------------------------------------------------------------------------------- MAIN
 def main():
     logging.info("Pipeline execution started")
     df, stats = clean(raw_source_df)
     print("[INFO] Cleaned Dataset Stats:", stats)
-    with open(report_path, "w", encoding="utf-8") as file:
-        file.write("DATA VALIDATION REPORT\n")
-        file.write("=" * 50 + "\n\n")
     monthly, annual = reshape(df)
-    checks_passed, issues = validate(monthly, annual)
+    checks_passed, issues, results = validate(monthly, annual)
+    save_report(checks_passed=checks_passed, results=results)
     logging.info("Validation checks are complete!")
     if checks_passed:
         print("[INFO] All Validation Checks Passed:", checks_passed)
-        with open(report_path, "a", encoding="utf-8") as file:
-                file.write(f"[INFO] All Verification Checks Passed!\n")
         logging.info("All Validation Checks Passed.")
     else:
         print("Issues recorded in report file:", report_path)
         logging.warning("Validation failed. Aborting CSV export.")
 
     print("[INFO] Validation report has been created.", report_path.is_file())
-    monthly.to_csv(OUTPUT_DIR / "monthly.csv", index=False)
-    annual.to_csv(OUTPUT_DIR / "annual.csv", index=False)
-    print("[INFO] Exported monthly.csv and annual.csv")
+    if not checks_passed:
+        logging.warning("Validation check has failed. Aborting CSV exporting...")  
+        print('[WARN] Validation failed. Aborting CSV exporting...')  
+        return
+    monthly.to_csv(monthly_path, index=False)
+    annual.to_csv(annual_path, index=False)
+    print("[INFO] Successfully exported monthly.csv and annual csv", all([monthly_path.exists(), annual_path.exists()]))
+    logging.info("Exported monthly.csv and annual.csv")
+
 
 if __name__ == "__main__":
     main()
