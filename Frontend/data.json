@@ -1,9 +1,0 @@
-[
-
-  { "date": "2024-01", "sex": "male",   "age_group": "18-35", "value": 120 },
-  { "date": "2024-02", "sex": "male",   "age_group": "18-35", "value": 135 },
-  { "date": "2024-03", "sex": "female", "age_group": "18-35", "value": 110 },
-  { "date": "2024-04", "sex": "female", "age_group": "36-50", "value": 150 },
-  { "date": "2024-05", "sex": "male",   "age_group": "36-50", "value": 170 },
-  { "date": "2024-06", "sex": "female", "age_group": "18-35", "value": 160 }
-]
