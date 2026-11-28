@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; Unemployment Dashboard{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dash">
+  <header class="top">
+    <div>
+      <h1>Unemployed Persons Dashboard</h1>
+      <p class="sub" id="subtitle">Loading…</p>
+    </div>
+    <span class="badge" id="quality-badge" title="Data-quality checks run by the Python pipeline"></span>
+  </header>
+
+  <!-- ============ FILTERS (one row, above the charts) ============ -->
+  <section class="filters" aria-label="Filters">
+    <label>Sex
+      <select id="f-sex"></select>
+    </label>
+    <label>Age group
+      <select id="f-age"></select>
+    </label>
+    <label>From
+      <input type="month" id="f-start">
+    </label>
+    <label>To
+      <input type="month" id="f-end">
+    </label>
+    <label>Smoothing
+      <select id="f-smooth">
+        <option value="1">None</option>
+        <option value="3" selected>3-month avg</option>
+        <option value="6">6-month avg</option>
+        <option value="12">12-month avg</option>
+      </select>
+    </label>
+    <button id="btn-reset" type="button" class="ghost">Reset</button>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <!-- ============ KPI CARDS ============ -->
+  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+
+  <main class="grid">
+    <article class="card wide">
+      <header><h2>Monthly trend</h2><p class="hint" id="trend-note"></p></header>
+      <div class="chart tall"><canvas id="c-trend" role="img" aria-label="Line chart of unemployed persons over time"></canvas></div>
+    </article>
+
+    <article class="card">
+      <header><h2>By age group</h2>
+        <label class="inline">Month <input type="month" id="f-age-month"></label></header>
+      <div class="chart"><canvas id="c-age" role="img" aria-label="Bar chart of unemployed persons by age group"></canvas></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Male vs Female</h2><p class="hint">Uses the selected age group</p></header>
+      <div class="chart"><canvas id="c-sex" role="img" aria-label="Line chart comparing male and female unemployed persons"></canvas></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Seasonality</h2><p class="hint">Month × year, darker = more unemployed</p></header>
+      <div id="heatmap" class="heatmap" role="table" aria-label="Seasonality heatmap"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Annual average</h2><p class="hint">Published annual figures</p></header>
+      <div class="chart"><canvas id="c-annual" role="img" aria-label="Grouped bar chart of annual average unemployed persons"></canvas></div>
+    </article>
+  </main>
+
+  <div class="dash-foot">
+  <a id="btn-csv" class="ghost" href="{{ url_for('api.export_csv') }}" download>Download filtered data (CSV)</a>
+  </div>
+  <footer>
+    <p id="footnote"></p>
+  </footer>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard/main.js') }}"></script>
+{% endblock %}

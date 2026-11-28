@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import io
-from flask import Blueprint, current_app, jsonify, request, Response
+from flask import Blueprint, current_app, jsonify, request, Response, session
 from . import analytics as an
 import json
 from .pipeline import AGE_GROUPS, SEXES, report_path
@@ -34,6 +34,12 @@ def _quality_report() -> dict:
         return {"available": False}
 
 # ---------------------------------------------------------------------------------------------- APIs
+
+@api.before_request
+def require_login():
+    # Every /api route needs the user to be logged in.
+    if "user_id" not in session:
+        return jsonify(error="Authentication required."), 401
     
 @api.errorhandler(an.QueryError)
 def bad_request(err):

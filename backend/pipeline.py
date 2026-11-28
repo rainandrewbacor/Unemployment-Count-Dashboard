@@ -6,6 +6,7 @@ pipeline.py
 # ----------------------------------------------------------------------------------------------- IMPORTING
 import numpy as np
 import pandas as pd
+from dataclasses import dataclass
 from pathlib import Path
 import logging 
 import json
@@ -38,18 +39,16 @@ AGE_ORDER = {a: i for i, a in enumerate(AGE_GROUPS)}
 HEADER_ROW = 2          # 0-indexed row that holds "Month, Sex, Age Group, 2022..."
 MISSING_TOKEN = ["."]
 TOLERANCE = 0.01  # 1% relative difference counts as "within tolerance"
-logging.basicConfig(
-    filename=log_path,
-    level=logging.DEBUG,
-    format="%(asctime)s | %(levelname)s | %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-    filemode="w"
-)
-
 
 print("Workspace:", WORK_DIR)
 print("Dataset files are verified and does exist.")
 logging.info("Workspace have been initialized and verified.")
+
+@dataclass
+class Dataset:
+    monthly: pd.DataFrame
+    annual: pd.DataFrame
+
 
 # ---------------------------------------------------------------------------------------------- PROCESSING
 # NOTE: Add comments about every function regarding their use case.
@@ -215,7 +214,7 @@ def save_report(checks_passed: bool, results: list[dict]) -> None:
     }
     report_path.write_text(json.dumps(report, indent=2), encoding='utf-8')
 # ------------------------------------------------------------------------------------- MAIN
-def main():
+def main() -> Dataset:
     logging.info("Pipeline execution started")
     df, stats = clean(raw_source_df)
     print("[INFO] Cleaned Dataset Stats:", stats)
@@ -239,7 +238,16 @@ def main():
     annual.to_csv(annual_path, index=False)
     print("[INFO] Successfully exported monthly.csv and annual csv", all([monthly_path.exists(), annual_path.exists()]))
     logging.info("Exported monthly.csv and annual.csv")
+    return Dataset(monthly=monthly, annual=annual)
 
 
 if __name__ == "__main__":
     main()
+    logging.basicConfig(
+    filename=log_path,
+    level=logging.DEBUG,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+    filemode="w"
+    )
+    

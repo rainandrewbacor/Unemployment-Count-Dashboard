@@ -1,0 +1,88 @@
+/* Dashboard styles. Everything is scoped under .dash so it cannot clash with style.css. */
+.dash {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --border: #e1e5ee;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --text-3: #6f6e69;
+  --grid: #e8e7e3;
+  --series-1: #2a78d6;   /* Male / primary */
+  --series-2: #eb6834;   /* Female */
+  --good: #0b7a3b;
+  --bad: #b3261e;
+  --radius: 12px;
+
+  width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px 20px 40px;
+  color: var(--text); font-size: 15px; line-height: 1.45;
+}
+.dash h1 { font-size: 1.5rem; margin: 0; letter-spacing: -0.01em; }
+.dash h2 { font-size: 1rem; margin: 0; }
+.dash .sub, .dash .hint { color: var(--text-2); margin: 2px 0 0; font-size: .85rem; }
+
+.dash .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.dash .badge { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); }
+.dash .badge.ok::before { content: "✓ "; color: var(--good); font-weight: 700; }
+.dash .badge.warn::before { content: "⚠ "; color: var(--bad); font-weight: 700; }
+
+/* ---------- Filters ---------- */
+.dash .filters {
+  display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-end;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px; margin-bottom: 16px;
+}
+
+.dash .filters > label { flex: 1 1 150px; }
+.dash .filters > label select, .dash .filters > label input { width: 100%; }
+.dash .filters label, .dash label.inline { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; color: var(--text-2); }
+.dash label.inline { flex-direction: row; align-items: center; gap: 8px; }
+.dash select, .dash input[type=month] {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; min-height: 36px;
+}
+.dash .dash-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+.dash button.ghost, .dash a.ghost {
+  font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 14px; min-height: 36px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+.dash button.ghost:hover, .dash a.ghost:hover { background: var(--bg); }
+.dash :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.dash .error { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); border: 1px solid var(--bad); border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; }
+
+/* ---------- KPI cards ---------- */
+.dash .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.dash .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.dash .kpi .label { font-size: .78rem; color: var(--text-2); }
+.dash .kpi .value { font-size: 1.7rem; font-weight: 650; letter-spacing: -0.02em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.dash .kpi .delta { font-size: .8rem; color: var(--text-2); }
+/* For unemployment "up" is bad news -> status colours + an arrow (never colour alone) */
+.dash .kpi .delta.up { color: var(--bad); }
+.dash .kpi .delta.down { color: var(--good); }
+
+/* ---------- Grid + cards ---------- */
+.dash .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dash .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.dash .card.wide { grid-column: 1 / -1; }
+.dash .card > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.dash .chart { position: relative; height: 300px; }
+.dash .chart.tall { height: 380px; }
+
+/* ---------- Heatmap (plain HTML grid) ---------- */
+.dash .heatmap { display: grid; gap: 2px; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.dash .heatmap .h { color: var(--text-2); text-align: center; padding: 4px 0; }
+.dash .heatmap .r { color: var(--text-2); padding: 6px 6px 6px 0; display: flex; align-items: center; }
+.dash .heatmap .c { border-radius: 4px; padding: 7px 0; text-align: center; color: var(--text); cursor: default; }
+.dash .heatmap .c.na { background: transparent; color: var(--text-3); }
+
+/* ---------- Heatmap tooltip (Chart.js uses its own) ---------- */
+.dash .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--text); color: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: .8rem; }
+
+.dash footer { margin-top: 20px; color: var(--text-3); font-size: .78rem; }
+
+@media (max-width: 800px) {
+  .dash .grid { grid-template-columns: 1fr; }
+  .dash .chart { height: 260px; }
+  .dash .chart.tall { height: 300px; }
+  .dash .filters > * { flex: 1 1 140px; }
+}
