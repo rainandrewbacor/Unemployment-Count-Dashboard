@@ -18,9 +18,9 @@ DATA_DIR = WORK_DIR / "data" / "raw"
 OUTPUT_DIR = WORK_DIR / "data" / "processed"
 LOG_DIR = WORK_DIR / "data" / "logging"
 
-DATA_DIR.mkdir(exist_ok=True)
-OUTPUT_DIR.mkdir(exist_ok=True)
-LOG_DIR.mkdir(exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 source_path = DATA_DIR / "unemployment_count_2022_2026.csv"
