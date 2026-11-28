@@ -1,12 +1,12 @@
 /* Dashboard styles. Everything is scoped under .dash so it cannot clash with style.css. */
 .dash {
-  --bg: #f4f6fa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --border: #e1e5ee;
+  --border: #195cf7;
   --text: #0b0b0b;
   --text-2: #52514e;
   --text-3: #6f6e69;
-  --grid: #e8e7e3;
+  --grid: #ffffff;
   --series-1: #2a78d6;   /* Male / primary */
   --series-2: #eb6834;   /* Female */
   --good: #0b7a3b;
