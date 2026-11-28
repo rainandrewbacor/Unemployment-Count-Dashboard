@@ -132,7 +132,7 @@ form.inline { display: inline; margin: 0; }
 }
 
 .footer-below {
-    background-color: #1b1d24;
+    background-color: #1B1D24;
     padding: 15px 0;
     width: 100%;
     font-family: 'Open Sans', sans-serif;
@@ -144,3 +144,5 @@ form.inline { display: inline; margin: 0; }
     display: flex;
     justify-content: center;
 }
+
+body { background: #f4f6fa; margin: 0; }

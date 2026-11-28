@@ -8,11 +8,13 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+
   <header class="site-header">
     <a class="brand" href="{{ url_for('home') }}">Unemployment Dashboard</a>
     <nav>
+      <a href="{{ url_for('home') }}" class="{{ 'active' if request.path == '/' }}">Home</a>
       {% if session.user_id %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.path == '/dashboard' }}">Dashboard</a>
         <span class="nav-user">{{ session.username }}</span>
         <form class="inline" method="post" action="{{ url_for('logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -25,23 +27,28 @@
     </nav>
   </header>
 
-  {% for message in get_flashed_messages() %}
-    <div class="flashes"><div class="flash">{{ message }}</div></div>
-  {% endfor %}
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flashes">
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
 
   {% block content %}{% endblock %}
-  {% block scripts %}{% endblock %}
-</body>
-<footer role="contentinfo">
-  <div class="footer-below">
-    <div class="container"> 
+
+  <footer role="contentinfo" class="site-footer">
+    <div class="container">
       <div class="footer-nav">
         <a href="{{ url_for('about') }}">About</a>
         <a href="{{ url_for('contact') }}">Contact Us</a>
         <a href="{{ url_for('feedback') }}">Feedback</a>
       </div>
     </div>
+  </footer>
 
-  </div>
-</footer>
+  {% block scripts %}{% endblock %}
+</body>
 </html>
