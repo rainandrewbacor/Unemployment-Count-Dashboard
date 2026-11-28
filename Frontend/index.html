@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unemployment Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Unemployment Dashboard</h1>
+  </header>
+
+  <section class="filters">
+    <div class="filter">
+      <label for="sex">Sex</label>
+      <select id="sex">
+        <option value="all">All</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </div>
+
+    <div class="filter">
+      <label for="age">Age</label>
+      <select id="age">
+        <option value="all">All</option>
+        <option value="0-17">0-17</option>
+        <option value="18-35">18-35</option>
+      </select>
+    </div>
+
+    <div class="filter">
+      <label>Date</label>
+      <div>
+        <input type="date" id="dateFrom"> to
+        <input type="date" id="dateTo">
+      </div>
+    </div>
+
+    <div class="filter">
+      <label for="smoothing">Smoothing</label>
+      <select id="smoothing">
+        <option value="0">None</option>
+        <option value="7">7-day</option>
+        <option value="30">30-day</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="kpi">
+    <!-- KPI -->
+     <div class="card">
+      <h2> Latest </h2>
+     </div>
+
+     <div class="card">
+      <h2> 12-month average </h2>
+     </div>
+
+     <div class="card">
+      <h2> Month over month change </h2>
+     </div>
+
+     <div class="card"> 
+      <h2> Year over year change </h2>
+     </div>
+
+     <div class="card">
+      <h2> Peak value </h2>
+  </section>
+
+  <main class="grid">
+    <!-- Row 1: full width -->
+    <div class="card full">
+      <h2>Trend over time</h2>
+      <div class="chart-box"><canvas id="lineChart"></canvas></div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card">
+      <div class="card-head">
+        <h2>By age group</h2>
+        <select id="month"><!-- months --></select>
+      </div>
+      <div class="chart-box"><canvas id="ageChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Male vs Female</h2>
+      <div class="chart-box"><canvas id="sexChart"></canvas></div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="card">
+      <h2>Seasonal Index</h2>
+      <div class="chart-box"><canvas id="seasonalChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Annual average</h2>
+      <div class="chart-box"><canvas id="annualChart"></canvas></div>
+    </div>
+  </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <script src="script.js"></script>
+</body>
+
+<footer>
+  <a class="btn" href="/api/download" download>Download raw data</a>
+</footer>
+
+</html>
