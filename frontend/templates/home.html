@@ -1,7 +1,23 @@
 {% extends "base.html" %}
+
+{% block title %}Home · Unemployment Dashboard{% endblock %}
+
 {% block content %}
 <main class="hero">
-  <h1>Unemployment</h1>
-  <p class="lead">Monthly and annual unemployed-person counts: trends, changes, seasonality, and comparisons by sex and age group.</p>
+  <h1>Unemployment Dashboard</h1>
+  <p class="lead">
+    Monthly and annual unemployed-person counts: trends, changes,
+    seasonality, and comparisons by sex and age group.
+  </p>
+
+  <div class="hero-actions">
+    {% if session.user_id %}
+      <a class="cta cta-primary" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}
+      <p class="hero-note">Log in or sign up to view the dashboard.</p>
+      <a class="cta cta-primary" href="{{ url_for('login') }}">Log in</a>
+      <a class="cta cta-secondary" href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </div>
 </main>
 {% endblock %}

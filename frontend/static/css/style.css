@@ -146,3 +146,171 @@ form.inline { display: inline; margin: 0; }
 }
 
 body { background: #f4f6fa; margin: 0; }
+
+/* ---------- HOME PAGE ---------- */
+.hero {
+  flex: 1;                         /* fills the space between header and footer */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin: 0 0 16px;
+  color: #12263f;
+}
+.hero .lead {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #52514e;
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.hero-note {
+  width: 100%;                     /* puts the message on its own line above the buttons */
+  margin: 0 0 4px;
+  color: #52514e;
+}
+.cta {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta-primary { background: #1565c0; color: #fff; border: 2px solid #1565c0; }
+.cta-primary:hover { background: #0f4f99; border-color: #0f4f99; }
+.cta-secondary { background: transparent; color: #1565c0; border: 2px solid #1565c0; }
+.cta-secondary:hover { background: #e3f0ff; }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 20px; }
+  .hero h1 { font-size: 2.2rem; }
+}
+
+/* ===== ABOUT PAGE (paste at the end of static/css/style.css) ===== */
+.about {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+.about h1 { font-size: 2.2rem; margin: 0 0 32px; color: #12263f; }
+
+.about-section {
+  background: #fff;
+  border: 1px solid #e1e5ee;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+.about-section h2 { font-size: 1.4rem; margin: 0 0 12px; color: #12263f; }
+.about-section p  { line-height: 1.7; color: #3a3a38; margin: 0 0 14px; max-width: 70ch; }
+.about-section p:last-child { margin-bottom: 0; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.about-card {
+  background: #f4f6fa;
+  border: 1px solid #e1e5ee;
+  border-left: 4px solid #1565c0;
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.about-card h3 { font-size: 1rem; margin: 0 0 6px; color: #12263f; }
+.about-card p  { font-size: .92rem; margin: 0; line-height: 1.55; }
+
+.thanks { border-left: 4px solid #1565c0; }
+
+.about-cta { text-align: center; margin-top: 32px; }
+
+@media (max-width: 700px) {
+  .about { padding: 32px 16px; }
+  .about-section { padding: 20px; }
+}
+
+/* ----- Team cards (frontend / backend) ----- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.team-card {
+  background: #f4f6fa;
+  border: 1px solid #e1e5ee;
+  border-top: 4px solid #1565c0;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.team-card h3 { font-size: 1.1rem; margin: 0 0 4px; color: #12263f; }
+.team-card .team-role { font-size: .88rem; color: #52514e; margin: 0 0 12px; }
+.team-card ul { list-style: none; margin: 0; padding: 0; }
+.team-card li { padding: 6px 0; border-top: 1px solid #e1e5ee; }
+
+@media (max-width: 700px) {
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== CONTACT PAGE (paste at the end of static/css/style.css) ===== */
+.contact {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+.contact h1 { font-size: 2.2rem; margin: 0 0 8px; color: #12263f; }
+.contact-lead { color: #52514e; line-height: 1.6; margin: 0 0 32px; max-width: 60ch; }
+
+.contact-group { margin-bottom: 32px; }
+.contact-group h2 { font-size: 1.3rem; margin: 0 0 12px; color: #12263f; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.contact-card {
+  background: #fff;
+  border: 1px solid #e1e5ee;
+  border-top: 4px solid #1565c0;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.contact-card h3 { font-size: 1.1rem; margin: 0 0 2px; color: #12263f; }
+.contact-role { font-size: .88rem; color: #52514e; margin: 0 0 12px; }
+
+.contact-links { list-style: none; margin: 0; padding: 0; }
+.contact-links li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #e1e5ee;
+  font-size: .92rem;
+  overflow-wrap: anywhere;          /* long emails never break the card */
+}
+.contact-links span { width: 70px; flex-shrink: 0; color: #6f6e69; }
+.contact-links a { color: #1565c0; }
+
+.contact-note { color: #52514e; margin-top: 8px; }
+.contact-note a { color: #1565c0; }
+
+@media (max-width: 700px) {
+  .contact { padding: 32px 16px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
