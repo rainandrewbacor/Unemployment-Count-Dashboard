@@ -137,3 +137,14 @@ async function init() {
 }
 
 init();
+
+function updateSubtitles(filters) {
+  const sexText = filters.sex === "Both Sexes" ? "both sexes" : filters.sex.toLowerCase();
+  const ageText = filters.ageGroup === "Total" ? "all ages" : filters.ageGroup;
+
+  document.getElementById("ageSubtitle").textContent =
+    `Unemployed persons in ${filters.monthLabel} · ${sexText}`;
+
+  document.getElementById("sexSubtitle").textContent =
+    `Unemployed persons per month · ${ageText}`;
+}
