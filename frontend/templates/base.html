@@ -25,18 +25,6 @@
         <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active" aria-current="page"{% endif %}>Contact Us</a>
         <a href="{{ url_for('feedback') }}" {% if request.endpoint == 'feedback' %}class="active" aria-current="page"{% endif %}>Feedback</a>
       </nav>
-      <div class="auth">
-        {% if session.user_id %}
-          <span class="nav-user">{{ session.username }}</span>
-          <form class="inline" method="post" action="{{ url_for('logout') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="btn btn-ghost">Log out</button>
-          </form>
-        {% else %}
-          <a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>
-          <a class="btn" href="{{ url_for('register') }}">Sign up</a>
-        {% endif %}
-      </div>
     </div>
   </header>
 
@@ -45,10 +33,6 @@
     <ol><li><a href="{{ url_for('home') }}">Home</a></li><li aria-current="page">{{ crumb }}</li></ol>
   </nav>
   {% endif %}
-
-  {% for message in get_flashed_messages() %}
-    <div class="flashes"><div class="flash">{{ message }}</div></div>
-  {% endfor %}
 
   {% block content %}{% endblock %}
 

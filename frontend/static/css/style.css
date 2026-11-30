@@ -41,7 +41,8 @@ h2 { font-size: 16px; margin: 0 0 8px; }
 [hidden] { display: none !important; }
 
 /* ---------- top bar ---------- */
-.site-header { background: var(--blue); color: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+/* sticky: the bar follows the reader while scrolling */
+.site-header { position: sticky; top: 0; z-index: 100; background: var(--blue); color: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
 .site-header .bar {
   max-width: var(--wrap); margin: 0 auto; padding: 0 20px; min-height: 60px;
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
@@ -56,9 +57,8 @@ h2 { font-size: 16px; margin: 0 0 8px; }
 }
 .site-header nav a:hover { background: rgba(255, 255, 255, .12); }
 .site-header nav a.active { border-bottom-color: #fff; }
-.auth { display: flex; align-items: center; gap: 10px; }
-.nav-user { font-size: 14px; opacity: .95; }
-form.inline { display: inline; margin: 0; }
+/* keeps the links visually centred now that there is no button group on the right */
+.site-header .bar::after { content: ""; flex: 0 0 150px; }
 
 /* ---------- breadcrumb ---------- */
 .crumbs { background: var(--crumb); border-radius: var(--radius); margin: 8px auto 0; max-width: calc(var(--wrap) - 40px); width: calc(100% - 40px); }
@@ -76,17 +76,10 @@ form.inline { display: inline; margin: 0; }
 .btn:hover { filter: brightness(1.15); }
 .btn-ghost { background: transparent; color: var(--navy); }
 .btn-ghost:hover { background: rgba(27, 45, 107, .08); filter: none; }
-.site-header .btn { background: #fff; color: var(--blue-dark); border-color: #fff; }
-.site-header .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .8); }
-.site-header .btn-ghost:hover { background: rgba(255, 255, 255, .15); }
 .btn-lg { padding: 11px 22px; font-size: 16px; }
 .btn-block { width: 100%; padding: 10px; margin-top: 6px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .site-header :focus-visible { outline-color: #fff; }
-
-/* ---------- flash messages ---------- */
-.flashes { max-width: var(--wrap); width: 100%; margin: 12px auto 0; padding: 0 20px; }
-.flash { padding: 10px 14px; border-radius: var(--radius); margin-bottom: 8px; font-size: 14px; border: 1px solid var(--line); background: #fff; border-left: 4px solid var(--blue); }
 
 /* ---------- page building blocks (intro card + navy section bars) ---------- */
 .page { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 16px 20px 40px; }
@@ -110,21 +103,6 @@ form.inline { display: inline; margin: 0; }
 .items a:hover strong { color: var(--link); text-decoration: underline; }
 .ico { width: 48px; height: 48px; flex: none; }
 
-/* ---------- auth pages ---------- */
-.auth-card {
-  width: 100%; max-width: 420px; margin: 40px auto; background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-}
-.auth-card h1 { background: var(--navy); color: #fff; margin: 0; padding: 10px 18px; font-size: 16px; }
-.auth-card form, .auth-card .auth-alt { padding-left: 20px; padding-right: 20px; }
-.auth-card form { padding-top: 18px; }
-.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-.field label { font-size: 13px; font-weight: 600; }
-.field input { font: inherit; padding: 9px 10px; border: 1px solid #c4cad8; border-radius: 6px; background: #fff; }
-.field input:focus { border-color: var(--link); }
-.field-error { color: var(--bad); font-size: 13px; margin: 0; }
-.auth-alt { text-align: center; font-size: 14px; margin: 14px 0 0; padding-bottom: 20px; }
-
 /* ---------- footer ---------- */
 .site-footer { margin-top: auto; background: var(--navy); color: #fff; padding: 18px 20px; }
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; }
@@ -134,9 +112,11 @@ form.inline { display: inline; margin: 0; }
 
 @media (max-width: 800px) {
   .items { grid-template-columns: 1fr; }
-  .site-header nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
-  .site-header nav a { padding: 10px 12px 8px; }
-  .auth { margin-left: auto; }
+  /* phones: brand on top, links in one scrollable row so the sticky bar stays short */
+  .site-header .bar { gap: 0; padding-top: 6px; }
+  .site-header .bar::after { display: none; }
+  .site-header nav { flex-basis: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+  .site-header nav a { padding: 10px 12px 8px; white-space: nowrap; }
 }
 
 /* ---------- team + contact cards (About / Contact pages) ---------- */
@@ -156,3 +136,9 @@ form.inline { display: inline; margin: 0; }
 .contact-note { color: var(--muted); }
 .page-cta { text-align: center; margin: 8px 0 0; }
 @media (max-width: 800px) { .team-grid, .contact-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 480px) {
+  .site-header .bar { padding-left: 12px; padding-right: 12px; }
+  .site-header nav { gap: 0; }
+  .site-header nav a { padding: 10px 7px 8px; font-size: 13.5px; }
+}
