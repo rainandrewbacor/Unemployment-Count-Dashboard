@@ -3,21 +3,38 @@
 {% block title %}Home · Unemployment Dashboard{% endblock %}
 
 {% block content %}
-<main class="hero">
-  <h1>Unemployment Dashboard</h1>
-  <p class="lead">
-    Monthly and annual unemployed-person counts: trends, changes,
-    seasonality, and comparisons by sex and age group.
-  </p>
-
-  <div class="hero-actions">
-    {% if session.user_id %}
-      <a class="cta cta-primary" href="{{ url_for('dashboard') }}">Open dashboard</a>
-    {% else %}
-      <p class="hero-note">Log in or sign up to view the dashboard.</p>
-      <a class="cta cta-primary" href="{{ url_for('login') }}">Log in</a>
-      <a class="cta cta-secondary" href="{{ url_for('register') }}">Sign up</a>
+<main class="page">
+  <section class="intro">
+    <h1>Unemployment Dashboard</h1>
+    <p>
+      Monthly and annual unemployed-person counts: trends, changes,
+      seasonality, and comparisons by sex and age group.
+    </p>
+    <div class="actions">
+      {% if session.user_id %}
+        <a class="btn btn-lg" href="{{ url_for('dashboard') }}">Open dashboard</a>
+      {% else %}
+        <p class="muted">Log in or sign up to view the dashboard.</p>
+      {% endif %}
+    </div>
+    {% if not session.user_id %}
+    <div class="actions">
+      <a class="btn btn-lg" href="{{ url_for('login') }}">Log in</a>
+      <a class="btn btn-ghost btn-lg" href="{{ url_for('register') }}">Sign up</a>
+    </div>
     {% endif %}
-  </div>
+  </section>
+
+  <section class="section" aria-labelledby="explore">
+    <h2 id="explore">1. What you can explore</h2>
+    <ul class="items">
+      <li><svg class="ico"><use href="#i-trend"/></svg><div><strong>Monthly trend</strong><span>Smoothed values and a linear trend line</span></div></li>
+      <li><svg class="ico"><use href="#i-age"/></svg><div><strong>By age group</strong><span>Compare age groups for any month</span></div></li>
+      <li><svg class="ico"><use href="#i-sex"/></svg><div><strong>Male vs Female</strong><span>Side-by-side series for the chosen age group</span></div></li>
+      <li><svg class="ico"><use href="#i-season"/></svg><div><strong>Seasonality</strong><span>Month × year heatmap</span></div></li>
+      <li><svg class="ico"><use href="#i-annual"/></svg><div><strong>Annual average</strong><span>Yearly figures by sex</span></div></li>
+      <li><svg class="ico"><use href="#i-download"/></svg><div><strong>Download CSV</strong><span>Export the data matching your filters</span></div></li>
+    </ul>
+  </section>
 </main>
 {% endblock %}

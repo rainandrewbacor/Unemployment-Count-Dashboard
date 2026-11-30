@@ -1,65 +1,66 @@
 {% extends "base.html" %}
+{% set crumb = "Contact Us" %}
 
 {% block title %}Contact Us · Unemployment Dashboard{% endblock %}
 
 {% block content %}
-<main class="contact">
+<main class="page">
 
-  <h1>Contact us</h1>
-  <p class="contact-lead">
-    Have a question about the dashboard or the data? Reach any of us by
-    email or Facebook.
-  </p>
+  <section class="intro">
+    <h1>Contact us</h1>
+    <p>
+      Have a question about the dashboard or the data? Reach any of us by
+      email or Facebook.
+    </p>
+  </section>
 
   <!-- FRONTEND TEAM -->
-  <section class="contact-group">
-    <h2>Frontend team</h2>
-    <div class="contact-grid">
-
-      <article class="contact-card">
-        <h3>Gutierrez, John Gabriel</h3>
-        <p class="contact-role">Frontend developer: layout and charts</p>
-        <ul class="contact-links">
-          <li><span>Email</span> <a href="johngabriel.gutierrez@tup.edu.ph">johngabriel.gutierrez@tup.edu.ph</a></li>
-          <li><span>Facebook</span> <a href="https://www.facebook.com/JohnGabAko" target="_blank" rel="noopener">https://www.facebook.com/JohnGabAko</a></li>
-        </ul>
-      </article>
-
-      <article class="contact-card">
-        <h3>Wales, John Wayne</h3>
-        <p class="contact-role">Frontend developer: pages and styling</p>
-        <ul class="contact-links">
-          <li><span>Email</span> <a href="johnwayne.wales@tup.edu.ph">johnwayne.wales@tup.edu.ph</a></li>
-          <li><span>Facebook</span> <a href="https://www.facebook.com/weyn08/" target="_blank" rel="noopener">https://www.facebook.com/weyn08</a></li>
-        </ul>
-      </article>
-
+  <section class="section">
+    <h2>1. Frontend team</h2>
+    <div class="body">
+      <div class="contact-grid">
+        <article class="contact-card">
+                <h3>Gutierrez, John Gabriel</h3>
+                <p class="contact-role">Frontend developer: layout and charts</p>
+                <ul class="contact-links">
+                  <li><span>Email</span> <a href="mailto:johngabriel.gutierrez@tup.edu.ph">johngabriel.gutierrez@tup.edu.ph</a></li>
+                  <li><span>Facebook</span> <a href="https://www.facebook.com/JohnGabAko" target="_blank" rel="noopener">https://www.facebook.com/JohnGabAko</a></li>
+                </ul>
+              </article>
+        <article class="contact-card">
+                <h3>Wales, John Wayne</h3>
+                <p class="contact-role">Frontend developer: pages and styling</p>
+                <ul class="contact-links">
+                  <li><span>Email</span> <a href="mailto:johnwayne.wales@tup.edu.ph">johnwayne.wales@tup.edu.ph</a></li>
+                  <li><span>Facebook</span> <a href="https://www.facebook.com/weyn08/" target="_blank" rel="noopener">https://www.facebook.com/weyn08</a></li>
+                </ul>
+              </article>
+      </div>
     </div>
   </section>
 
   <!-- BACKEND TEAM -->
-  <section class="contact-group">
-    <h2>Backend team</h2>
-    <div class="contact-grid">
-
-      <article class="contact-card">
-        <h3>Bacor, Rain Andrew</h3>
-        <p class="contact-role">Backend developer: data pipeline and cleaning</p>
-        <ul class="contact-links">
-          <li><span>Email</span> <a href="rainandrew.bacor@tup.edu.ph">rainandrew.bacor@tup.edu.ph</a></li>
-          <li><span>Facebook</span> <a href="https://www.facebook.com/rain.andrew.0830" target="_blank" rel="noopener">https://www.facebook.com/rain.andrew.0830</a></li>
-        </ul>
-      </article>
-
-      <article class="contact-card">
-        <h3>Buban, King Jasper</h3>
-        <p class="contact-role">Backend developer: Flask server and API</p>
-        <ul class="contact-links">
-          <li><span>Email</span> <a href="kingjasper.buban@tup.edu.ph">kingjasper.buban@tup.edu.ph</a></li>
-          <li><span>Facebook</span> <a href="https://www.facebook.com/kingjasperbuban" target="_blank" rel="noopener">https://www.facebook.com/kingjasperbuban</a></li>
-        </ul>
-      </article>
-
+  <section class="section">
+    <h2>2. Backend team</h2>
+    <div class="body">
+      <div class="contact-grid">
+        <article class="contact-card">
+                <h3>Bacor, Rain Andrew</h3>
+                <p class="contact-role">Backend developer: data pipeline and cleaning</p>
+                <ul class="contact-links">
+                  <li><span>Email</span> <a href="mailto:rainandrew.bacor@tup.edu.ph">rainandrew.bacor@tup.edu.ph</a></li>
+                  <li><span>Facebook</span> <a href="https://www.facebook.com/rain.andrew.0830" target="_blank" rel="noopener">https://www.facebook.com/rain.andrew.0830</a></li>
+                </ul>
+              </article>
+        <article class="contact-card">
+                <h3>Buban, King Jasper</h3>
+                <p class="contact-role">Backend developer: Flask server and API</p>
+                <ul class="contact-links">
+                  <li><span>Email</span> <a href="mailto:kingjasper.buban@tup.edu.ph">kingjasper.buban@tup.edu.ph</a></li>
+                  <li><span>Facebook</span> <a href="https://www.facebook.com/kingjasperbuban" target="_blank" rel="noopener">https://www.facebook.com/kingjasperbuban</a></li>
+                </ul>
+              </article>
+      </div>
     </div>
   </section>
 
