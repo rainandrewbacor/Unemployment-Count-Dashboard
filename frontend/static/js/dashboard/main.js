@@ -14,8 +14,11 @@
   async function refresh() {
     const p = params();
     showError("");
-    if (p.start && p.end && p.start > p.end) return showError("“From” must not be after “To”.");
-    $("btn-csv").href = Api.csvUrl({ sex: p.sex, age_group: p.age_group, start: p.start, end: p.end });
+    const csv = $("btn-csv");
+    const badRange = p.start && p.end && p.start > p.end;
+    csv.toggleAttribute("aria-disabled", !!badRange);            // no download while the range is invalid
+    if (badRange) return showError("“From” must not be after “To”.");
+    csv.href = Api.csvUrl({ sex: p.sex, age_group: p.age_group, start: p.start, end: p.end });
     const [year, month] = ($("f-age-month").value || "-").split("-");
     try {
       // independent requests run in parallel

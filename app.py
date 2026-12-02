@@ -1,7 +1,6 @@
 import logging
 import os
 from functools import wraps
-
 from flask import Flask, flash, redirect, render_template, session, url_for
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect, FlaskForm
@@ -27,7 +26,6 @@ app.config["DATASET"] = run_pipeline()
 if app.config["DATASET"] is None:
     raise RuntimeError("Dataset validation failed - see data/processed/validation_report.json")
 app.register_blueprint(api)  # /api/*  (requires login, see pipeline/api.py)
-
 
 # ---------------------------------------------------------------- database
 class User(db.Model):

@@ -1,7 +1,100 @@
 {% extends "base.html" %}
+{% set crumb = "About" %}
+
+{% block title %}About · Unemployment Dashboard{% endblock %}
+
 {% block content %}
-<main class="hero">
-  <h1>About</h1>
-  <p class="lead">Monthly and annual unemployed-person counts: trends, changes, seasonality, and comparisons by sex and age group.</p>
+<main class="page">
+
+  <section class="intro">
+    <h1>About this project</h1>
+  </section>
+
+  <!-- 1. INTRODUCTION -->
+  <section class="section" id="introduction">
+    <h2>1. Who we are</h2>
+    <div class="body">
+      <p>
+        We are a group of students from the Technological University of the
+        Philippines (TUP). This website is our final project for Computer
+        Programming 1, where we built a full data pipeline: Python cleans and
+        processes the data, and a web dashboard lets anyone explore it.
+      </p>
+      <p>
+        Group name: <strong>[placeholder]</strong>
+      </p>
+
+      <div class="team-grid">
+        <article class="team-card">
+          <h3>Frontend team</h3>
+          <p class="team-role">Web design, layout and interactive charts (HTML, CSS, JavaScript)</p>
+          <ul>
+            <li>Gutierrez, John Gabriel</li>
+            <li>Wales, John Wayne</li>
+          </ul>
+        </article>
+
+        <article class="team-card">
+          <h3>Backend team</h3>
+          <p class="team-role">Data cleaning, analysis and the Flask server (Python, Pandas)</p>
+          <ul>
+            <li>Bacor, Rain Andrew</li>
+            <li>Buban, King Jasper</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EXPLANATION OF THE WEBSITE -->
+  <section class="section" id="website">
+    <h2>2. What this website does</h2>
+    <div class="body">
+      <p>
+        The dashboard shows the number of unemployed persons in the Philippines
+        from the Labor Force Survey, in thousand persons. You can filter by sex,
+        age group and date range, and every chart and number updates right away.
+      </p>
+    </div>
+
+    <ul class="items">
+      <li><svg class="ico"><use href="#i-annual"/></svg><div><strong>Summary cards</strong><span>The latest record, the change from last month and last year, the 12-month average, and the highest and lowest months.</span></div></li>
+      <li><svg class="ico"><use href="#i-trend"/></svg><div><strong>Monthly trend</strong><span>A line graph with a linear trend and a 3, 6 or 12-month average that smooths out the ups and downs.</span></div></li>
+      <li><svg class="ico"><use href="#i-age"/></svg><div><strong>Age groups</strong><span>A bar graph showing how much each age group contributes to the total for a chosen period.</span></div></li>
+      <li><svg class="ico"><use href="#i-sex"/></svg><div><strong>Male vs female</strong><span>A line graph and an annual bar graph that compare unemployment between men and women.</span></div></li>
+      <li><svg class="ico"><use href="#i-season"/></svg><div><strong>Seasonality</strong><span>A month-by-year table that shows which months are usually higher or lower.</span></div></li>
+      <li><svg class="ico"><use href="#i-download"/></svg><div><strong>Download</strong><span>You can download the filtered data as a CSV file to use in your own work.</span></div></li>
+    </ul>
+
+    <div class="body">
+      <p>
+        <strong>Data source:</strong> Philippine Statistics Authority (PSA),
+        OpenSTAT, Labor Force Survey.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. APPRECIATION -->
+  <section class="section" id="thanks">
+    <h2>3. Acknowledgments</h2>
+    <div class="body">
+      <p>
+        We sincerely thank our professor, <strong>Dominic Intacto</strong>,
+        for the guidance, patience and lessons that made this project possible.
+        What we learned in your class gave us the skills to turn raw data into
+        something useful.
+      </p>
+      <p>
+        We also thank the <strong>Technological University of the Philippines</strong>
+        for giving us the education, facilities and opportunities to grow as
+        future programmers.
+      </p>
+    </div>
+  </section>
+
+  <p class="page-cta">
+    <a class="btn btn-lg" href="{{ url_for('dashboard') }}">View the dashboard</a>
+  </p>
+
 </main>
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set crumb = "Dashboard" %}
 {% block title %}Dashboard &middot; Unemployment Dashboard{% endblock %}
 
 {% block head %}
@@ -7,7 +8,7 @@
 
 {% block content %}
 <div class="dash">
-  <header class="top">
+  <header class="intro top">
     <div>
       <h1>Unemployed Persons Dashboard</h1>
       <p class="sub" id="subtitle">Loading…</p>
@@ -16,7 +17,9 @@
   </header>
 
   <!-- ============ FILTERS (one row, above the charts) ============ -->
-  <section class="filters" aria-label="Filters">
+  <section class="card filters-card" aria-label="Filters">
+   <header><h2>Filters</h2></header>
+   <div class="filters">
     <label>Sex
       <select id="f-sex"></select>
     </label>
@@ -38,6 +41,7 @@
       </select>
     </label>
     <button id="btn-reset" type="button" class="ghost">Reset</button>
+   </div>
   </section>
 
   <p id="error" class="error" role="alert" hidden></p>
@@ -58,24 +62,25 @@
     </article>
 
     <article class="card">
-      <header><h2>Male vs Female</h2><p class="hint">Uses the selected age group</p></header>
+      <header><h2>Male vs Female</h2><p class="hint">Updates with the selected age group</p></header>
       <div class="chart"><canvas id="c-sex" role="img" aria-label="Line chart comparing male and female unemployed persons"></canvas></div>
     </article>
 
     <article class="card">
-      <header><h2>Seasonality</h2><p class="hint">Month × year, darker = more unemployed</p></header>
+      <header><h2>Seasonality</h2><p class="hint">Unemployed persons (in thousands), 2022–2026</p></header>
       <div id="heatmap" class="heatmap" role="table" aria-label="Seasonality heatmap"></div>
     </article>
 
     <article class="card">
-      <header><h2>Annual average</h2><p class="hint">Published annual figures</p></header>
+      <header><h2>Annual average</h2><p class="hint">Yearly average of monthly figures, 2022–2025</p></header>
       <div class="chart"><canvas id="c-annual" role="img" aria-label="Grouped bar chart of annual average unemployed persons"></canvas></div>
     </article>
   </main>
 
   <div class="dash-foot">
-  <a id="btn-csv" class="ghost" href="{{ url_for('api.export_csv') }}" download>Download filtered data (CSV)</a>
+    <a id="btn-csv" class="ghost" href="{{ url_for('api.export_csv') }}" download>Download filtered data (CSV)</a>
   </div>
+
   <footer>
     <p id="footnote"></p>
   </footer>

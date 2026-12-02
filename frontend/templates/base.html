@@ -4,44 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Unemployment Dashboard{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
+  {% include "_icons.html" %}
   <header class="site-header">
-    <a class="brand" href="{{ url_for('home') }}">Unemployment Dashboard</a>
-    <nav>
-      {% if session.user_id %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <span class="nav-user">{{ session.username }}</span>
-        <form class="inline" method="post" action="{{ url_for('logout') }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="btn btn-ghost">Log out</button>
-        </form>
-      {% else %}
-        <a href="{{ url_for('login') }}">Log in</a>
-        <a class="btn" href="{{ url_for('register') }}">Sign up</a>
-      {% endif %}
-    </nav>
+    <div class="bar">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="Unemployment Dashboard home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="22" width="6" height="13" rx="1" fill="#fff"/><rect x="14" y="15" width="6" height="20" rx="1" fill="#fff"/><rect x="23" y="19" width="6" height="16" rx="1" fill="#fff"/><path d="M5 12 15 6l9 5 11-7" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Unemployment<small>Dashboard</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active" aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active" aria-current="page"{% endif %}>About</a>
+        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active" aria-current="page"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active" aria-current="page"{% endif %}>Contact Us</a>
+        <a href="{{ url_for('feedback') }}" {% if request.endpoint == 'feedback' %}class="active" aria-current="page"{% endif %}>Feedback</a>
+      </nav>
+      <div class="auth">
+        {% if session.user_id %}
+          <span class="nav-user">{{ session.username }}</span>
+          <form class="inline" method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-ghost">Log out</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>
+          <a class="btn" href="{{ url_for('register') }}">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
   </header>
+
+  {% if crumb %}
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol><li><a href="{{ url_for('home') }}">Home</a></li><li aria-current="page">{{ crumb }}</li></ol>
+  </nav>
+  {% endif %}
 
   {% for message in get_flashed_messages() %}
     <div class="flashes"><div class="flash">{{ message }}</div></div>
   {% endfor %}
 
   {% block content %}{% endblock %}
-  {% block scripts %}{% endblock %}
-</body>
-<footer role="contentinfo">
-  <div class="footer-below">
-    <div class="container"> 
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
       <div class="footer-nav">
         <a href="{{ url_for('about') }}">About</a>
         <a href="{{ url_for('contact') }}">Contact Us</a>
         <a href="{{ url_for('feedback') }}">Feedback</a>
       </div>
+      <span>Unemployment Dashboard</span>
     </div>
-
-  </div>
-</footer>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
 </html>
