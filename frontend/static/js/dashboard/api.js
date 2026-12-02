@@ -5,7 +5,6 @@ const Api = (() => {
   async function get(path, params = {}) {
     const qs = new URLSearchParams(clean(params)).toString();
     const res = await fetch(`/api/${path}${qs ? "?" + qs : ""}`);
-    if (res.status === 401) { location.href = "/login"; throw new Error("Session ended. Redirecting to log in…"); }
     let body = null;
     try { body = await res.json(); } catch (_) { /* non-JSON error page */ }
     if (!res.ok) throw new Error((body && body.error) || `Request failed (${res.status})`);

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set crumb = "Dashboard" %}
-{% block title %}Dashboard &middot; Unemployment Dashboard{% endblock %}
+{% block title %}Dashboard &middot; Unemployment Count Dashboard{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
@@ -10,14 +10,14 @@
 <div class="dash">
   <header class="intro top">
     <div>
-      <h1>Unemployed Persons Dashboard</h1>
+      <h1>Unemployed Count Dashboard</h1>
       <p class="sub" id="subtitle">Loading…</p>
     </div>
     <span class="badge" id="quality-badge" title="Data-quality checks run by the Python pipeline"></span>
   </header>
 
   <!-- ============ FILTERS (one row, above the charts) ============ -->
-  <section class="card filters-card" aria-label="Filters">
+  <section class="card filters-card">
    <header><h2>Filters</h2></header>
    <div class="filters">
     <label>Sex
@@ -27,10 +27,18 @@
       <select id="f-age"></select>
     </label>
     <label>From
-      <input type="month" id="f-start">
+      <div class="month-picker" data-month-picker>
+        <input type="month" id="f-start" class="month-value">
+        <button type="button" class="month-trigger">Choose month</button>
+        <div class="month-popover" hidden></div>
+      </div>
     </label>
     <label>To
-      <input type="month" id="f-end">
+      <div class="month-picker" data-month-picker>
+        <input type="month" id="f-end" class="month-value">
+        <button type="button" class="month-trigger">Choose month</button>
+        <div class="month-popover" hidden></div>
+      </div>
     </label>
     <label>Smoothing
       <select id="f-smooth">
@@ -44,36 +52,42 @@
    </div>
   </section>
 
-  <p id="error" class="error" role="alert" hidden></p>
+  <p id="error" class="error" hidden></p>
 
   <!-- ============ KPI CARDS ============ -->
-  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+  <section class="kpis" id="kpis"></section>
 
   <main class="grid">
     <article class="card wide">
       <header><h2>Monthly trend</h2><p class="hint" id="trend-note"></p></header>
-      <div class="chart tall"><canvas id="c-trend" role="img" aria-label="Line chart of unemployed persons over time"></canvas></div>
+      <div class="chart tall"><canvas id="c-trend"></canvas></div>
     </article>
 
     <article class="card">
       <header><h2>By age group</h2>
-        <label class="inline">Month <input type="month" id="f-age-month"></label></header>
-      <div class="chart"><canvas id="c-age" role="img" aria-label="Bar chart of unemployed persons by age group"></canvas></div>
+        <label class="inline">Month
+          <div class="month-picker compact" data-month-picker>
+            <input type="month" id="f-age-month" class="month-value">
+            <button type="button" class="month-trigger">Choose month</button>
+            <div class="month-popover" hidden></div>
+          </div>
+        </label></header>
+      <div class="chart"><canvas id="c-age"></canvas></div>
     </article>
 
     <article class="card">
       <header><h2>Male vs Female</h2><p class="hint">Updates with the selected age group</p></header>
-      <div class="chart"><canvas id="c-sex" role="img" aria-label="Line chart comparing male and female unemployed persons"></canvas></div>
+      <div class="chart"><canvas id="c-sex"></canvas></div>
     </article>
 
     <article class="card">
       <header><h2>Seasonality</h2><p class="hint">Unemployed persons (in thousands), 2022–2026</p></header>
-      <div id="heatmap" class="heatmap" role="table" aria-label="Seasonality heatmap"></div>
+      <div id="heatmap" class="heatmap"></div>
     </article>
 
     <article class="card">
       <header><h2>Annual average</h2><p class="hint">Yearly average of monthly figures, 2022–2025</p></header>
-      <div class="chart"><canvas id="c-annual" role="img" aria-label="Grouped bar chart of annual average unemployed persons"></canvas></div>
+      <div class="chart"><canvas id="c-annual"></canvas></div>
     </article>
   </main>
 
@@ -85,7 +99,7 @@
     <p id="footnote"></p>
   </footer>
 
-  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="tip" class="tip" hidden></div>
 </div>
 {% endblock %}
 

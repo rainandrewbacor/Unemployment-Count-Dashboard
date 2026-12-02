@@ -11,11 +11,15 @@ const label = (ym) => `${MONTHS[+ym.slice(5) - 1]} ${ym.slice(0, 4)}`;   // "202
 
 async function get(path, params = {}) {
   const url = new URL("/api" + path, location.origin);
-  for (const [k, v] of Object.entries(params)) if (v != null && v !== "") url.searchParams.set(k, v);
+  for (const [k, v] of Object.entries(params))
+    if (v != null && v !== "")
+      url.searchParams.set(k, v);
+
   const res = await fetch(url);
-  if (res.status === 401) location.href = "/login";            // session ended
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || "Request failed");
+  if (!res.ok)
+    throw new Error(body.error || "Request failed");
+
   return body;
 }
 
@@ -129,7 +133,7 @@ async function init() {
   fill($("age"), meta.age_group.map((a) => [a, a === "Total" ? "All ages" : a]));
   fill($("dateFrom"), options);
   fill($("dateTo"), options);
-  fill($("month"), [...options].reverse());                       // newest first
+  fill($("month"), [...options].reverse());  // newest first
   $("dateTo").value = meta.date_max;
 
   document.querySelectorAll("select").forEach((s) => s.addEventListener("change", refresh));
