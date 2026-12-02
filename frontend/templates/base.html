@@ -14,29 +14,29 @@
   {% include "_icons.html" %}
   <header class="site-header">
     <div class="bar">
-      <a class="brand" href="{{ url_for('home') }}" aria-label="Unemployment Dashboard Home">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="22" width="6" height="13" rx="1" fill="#fff"/><rect x="14" y="15" width="6" height="20" rx="1" fill="#fff"/><rect x="23" y="19" width="6" height="16" rx="1" fill="#fff"/><path d="M5 12 15 6l9 5 11-7" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Unemployment<small>Count</small><small>Dashboard</small></span>
+      <a class="brand" href="{{ url_for('home') }}">
+        <svg viewBox="0 0 40 40"><rect x="5" y="22" width="6" height="13" rx="1" fill="#fff"/><rect x="14" y="15" width="6" height="20" rx="1" fill="#fff"/><rect x="23" y="19" width="6" height="16" rx="1" fill="#fff"/><path d="M5 12 15 6l9 5 11-7" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Unemployment Count<small>Dashboard</small></span>
       </a>
-      <nav aria-label="Main">
-        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active" aria-current="page"{% endif %}>Home</a>
-        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active" aria-current="page"{% endif %}>About</a>
-        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active" aria-current="page"{% endif %}>Dashboard</a>
-        <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active" aria-current="page"{% endif %}>Contact Us</a>
-        <a href="{{ url_for('feedback') }}" {% if request.endpoint == 'feedback' %}class="active" aria-current="page"{% endif %}>Feedback</a>
+      <nav>
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active"{% endif %}>Contact Us</a>
+        <a href="{{ url_for('feedback') }}" {% if request.endpoint == 'feedback' %}class="active"{% endif %}>Feedback</a>
       </nav>
     </div>
   </header>
 
   {% if crumb %}
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <ol><li><a href="{{ url_for('home') }}">Home</a></li><li aria-current="page">{{ crumb }}</li></ol>
+  <nav class="crumbs">
+    <ol><li><a href="{{ url_for('home') }}">Home</a></li><li>{{ crumb }}</li></ol>
   </nav>
   {% endif %}
 
   {% block content %}{% endblock %}
 
-  <footer class="site-footer" role="contentinfo">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="footer-nav">
         <a href="{{ url_for('about') }}">About</a>
