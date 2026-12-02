@@ -19,6 +19,7 @@ Developed as a Computer Programming project by students of **Technological Unive
 - [📈 Using the Dashboard](#-using-the-dashboard)
 - [🔗 API Endpoints](#-api-endpoints)
 - [🔄 Data Pipeline and Outputs](#-data-pipeline-and-outputs)
+- [🔄 System Explanation](#-system-explanation)
 - [👥 Project Team](#-project-team)
 - [🙏 Acknowledgments](#-acknowledgments)
 
@@ -214,9 +215,9 @@ The data pipeline handles the preparation of raw unemployment data before it is 
 | `data/logging/` | Directory for application and pipeline logs. |
 
 ## 🔄 System Explanation
-The project follows a client-server architercture which communicates through HTTP requests through the API. 
+The project follows a client-server architecture which communicates through HTTP requests using Flask API endpoints. 
 
-### ⚙️ 1. Backend - Data Processing and APIa
+### ⚙️ 1. Backend - Data Processing and APIs
 The backend is responsible for preparing the unemployment dataset, performing calculations, and providing the frontend with the required information. It is developed using Python and Flask, with Pandas and NumPy for data processing and numerical operations.
 
 Its main parts include:
@@ -250,7 +251,7 @@ The frontend JavaScript files have separate responsibilities:
 ### 🤝 3. How both components communicate
 The frontend and backend communicate through API endpoints provided by Flask. When a user interacts with the dashboard, JavaScript sends an HTTP request containing the selected filter parameters.
 
-The backend receives the request, retrieves the processed dataset, applies the necessary filters, and performs the requested calculations through the analytics module. It then returns the results to the frontend, usually by JSON format through `jsonify()`.
+The backend receives the request, retrieves the processed dataset, applies the necessary filters, and performs the requested calculations through the analytics module. It then returns the results to the frontend, usually in JSON format through using Flask's `jsonify()`.
 
 The frontend receives the response and updates the corresponding dashboard elements using Chart.js.
 
