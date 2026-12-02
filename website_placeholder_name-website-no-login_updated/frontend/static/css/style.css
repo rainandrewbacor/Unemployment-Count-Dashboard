@@ -41,7 +41,8 @@ h2 { font-size: 16px; margin: 0 0 8px; }
 [hidden] { display: none !important; }
 
 /* ---------- top bar ---------- */
-.site-header { background: var(--blue); color: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); position: sticky; z-index: 100; top: 0; }
+/* sticky: the bar follows the reader while scrolling */
+.site-header { position: sticky; top: 0; z-index: 100; background: var(--blue); color: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
 .site-header .bar {
   max-width: var(--wrap); margin: 0 auto; padding: 0 20px; min-height: 60px;
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
