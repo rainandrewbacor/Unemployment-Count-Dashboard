@@ -215,7 +215,7 @@ The data pipeline handles the preparation of raw unemployment data before it is 
 | `data/logging/` | Directory for application and pipeline logs. |
 
 ## 🔄 System Explanation
-The project follows a client-server architecture which communicates through HTTP requests using Flask API endpoints. 
+The project follows a client-server architecture which communicates through HTTP requests using Flask endpoints. 
 
 ### ⚙️ 1. Backend - Data Processing and APIs
 The backend is responsible for preparing the unemployment dataset, performing calculations, and providing the frontend with the required information. It is developed using Python and Flask, with Pandas and NumPy for data processing and numerical operations.
